@@ -171,6 +171,28 @@
     .main{ margin-left:0; padding:0 22px 72px; max-width:100%; }
     .cards-grid,.cards-3,.tier-grid,.tier-grid.g5,.ladder{ grid-template-columns:1fr; }
   }
+
+  /* photographs, grouped by colour family */
+  .photos{ display:flex; gap:10px; width:100%; aspect-ratio:var(--r); margin:0 0 10px; }
+  .photos.hero{ aspect-ratio:2/1; }
+  .photos figure{ min-width:0; height:100%; border-radius:8px; overflow:hidden; background:var(--hair-soft); cursor:zoom-in; }
+  .photos img{ display:block; width:100%; height:100%; object-fit:cover; transition:transform .5s var(--ease); }
+  .photos figure:hover img{ transform:scale(1.03); }
+  .photos-key{ display:flex; align-items:center; gap:5px; font-size:10px; font-weight:700; letter-spacing:.12em;
+    text-transform:uppercase; color:var(--stone); margin:0 0 30px; }
+  .photos-key i{ width:9px; height:9px; border-radius:50%; border:1px solid var(--hair); display:inline-block; }
+  .photos-key span{ margin-left:5px; }
+  .photo-credit{ font-size:10px; color:var(--stone); padding:18px 22px 0; line-height:1.5; margin-top:auto; }
+  .lightbox{ position:fixed; inset:0; background:rgba(40,38,39,.92); display:none; align-items:center; justify-content:center;
+    z-index:50; cursor:zoom-out; padding:24px; }
+  .lightbox.open{ display:flex; }
+  .lightbox img{ max-width:100%; max-height:100%; border-radius:6px; }
+  @media(max-width:860px){
+    .photos{ display:grid; grid-template-columns:1fr 1fr; aspect-ratio:auto; max-height:none; }
+    .photos figure{ aspect-ratio:4/5; height:auto; }
+    .photos.hero{ grid-template-columns:1fr; } .photos.hero figure{ aspect-ratio:4/3; }
+  }
+  @media(prefers-reduced-motion:reduce){ .photos img{ transition:none; } .photos figure:hover img{ transform:none; } }
 </style>
 </head>
 <body>
@@ -222,6 +244,7 @@
     <div class="sidebar-section-label">Reference</div>
     <a href="#" onclick="showPage('sources', this)">Evidence & Sources</a>
   </nav>
+  <div class="photo-credit">Photographs: Fanette Guilloud, &ldquo;Hi-Trek&rdquo;</div>
 </nav>
 
 <main class="main">
@@ -231,6 +254,11 @@
     <h1 class="page-title">What This Is</h1>
     <p class="page-subtitle">A movement practice I can run for the rest of my life &mdash; from a single quiet day to the whole arc of ageing &mdash; that rebuilds physical capacity without cost, without dependence, and without sacrificing recovery.</p>
     <hr class="section-divider">
+    <div class="photos hero" style="--r:2.000">
+      <figure style="flex:1.000"><img src="images/movement/dusk-01.jpg" alt="A boulder lit against a dark storm sky" width="1280" height="1706" loading="lazy" style="object-position:50% 40%"></figure>
+    </div>
+    <div class="photos-key"><i style="background:#1f2a44"></i><i style="background:#4a5a78"></i><i style="background:#c9cdd6"></i><span>Dusk blue</span></div>
+
 
     <div class="section-head">The purpose in one paragraph</div>
     <p class="lead">I am retraining a nervous system after injury and complex trauma, and rebuilding the physical competence a demanding role asks of me &mdash; strength, endurance, coordination, composure under stress, and the capacity to keep moving over rough ground. I do this on my own terms: quietly, predictably, and steadily, so my energy is freed for work, for the people I love, and for meeting others in their worst moments. This regimen is the physical half of my recovery. It sits alongside the <a class="inline" href="#" onclick="return openPlaybook()">Trauma Recovery Playbook</a> and follows the same logic &mdash; stabilise first, expand gradually, integrate, then sustain.</p>
@@ -268,6 +296,13 @@
     <h1 class="page-title">Training Principles</h1>
     <p class="page-subtitle">The rules that decide every session. If a choice ever isn&rsquo;t obvious, I return here.</p>
     <hr class="section-divider">
+    <div class="photos" style="--r:2.933">
+      <figure style="flex:1.333"><img src="images/movement/meadow-01.jpg" alt="Green ridge beneath snow-patched peaks" width="1280" height="960" loading="lazy"></figure>
+      <figure style="flex:0.800"><img src="images/movement/meadow-02.jpg" alt="Two hikers, small at the foot of a green hill" width="1280" height="1600" loading="lazy"></figure>
+      <figure style="flex:0.800"><img src="images/movement/meadow-03.jpg" alt="Snowy peak framed by spruce trees and soft-focus flowers" width="1280" height="1600" loading="lazy"></figure>
+    </div>
+    <div class="photos-key"><i style="background:#4f8a2c"></i><i style="background:#8fb34a"></i><i style="background:#5b86c2"></i><span>Meadow green &amp; clear sky</span></div>
+
 
     <div class="rows">
       <div class="row"><div class="row-num">1</div><div class="row-body">
@@ -315,6 +350,14 @@
     <h1 class="page-title">The Eight Qualities</h1>
     <p class="page-subtitle">The full map of what I&rsquo;m training. Every session is some combination of these; nothing else needs to be added.</p>
     <hr class="section-divider">
+    <div class="photos" style="--r:3.101">
+      <figure style="flex:0.750"><img src="images/movement/cream-01.jpg" alt="Low-angle view of a person in a white long sleeve against blue sky" width="1280" height="1706" loading="lazy"></figure>
+      <figure style="flex:0.800"><img src="images/movement/cream-02.jpg" alt="Person stepping down a rocky, grassy ledge" width="1280" height="1600" loading="lazy"></figure>
+      <figure style="flex:0.800"><img src="images/movement/cream-03.jpg" alt="Runner leaping a stream" width="1280" height="1600" loading="lazy"></figure>
+      <figure style="flex:0.750"><img src="images/movement/cream-04.jpg" alt="Runner climbing a rocky slope in orange shoes" width="1280" height="1706" loading="lazy"></figure>
+    </div>
+    <div class="photos-key"><i style="background:#f1eee6"></i><i style="background:#d9d5c8"></i><i style="background:#6f8fc0"></i><span>Cream &amp; white</span></div>
+
 
     <div class="tier-grid g5">
       <div class="tier-card js-deep" onclick="goDeep('p1')"><div class="tier-card-num">01</div><div class="tier-card-title">Aerobic base</div><div class="tier-card-goal">Easy, conversational endurance &mdash; the foundation everything else rests on. Mostly walking and rucking.</div></div>
@@ -340,6 +383,12 @@
     <h1 class="page-title">Phases</h1>
     <p class="page-subtitle">The build sequence. These are not deadlines &mdash; a phase ends when its criteria are met, however long that takes. The path winds; that is normal.</p>
     <hr class="section-divider">
+    <div class="photos" style="--r:2.667">
+      <figure style="flex:1.333"><img src="images/movement/meadow-04.jpg" alt="Walker heading down a grassy slope toward a turquoise lake" width="1280" height="960" loading="lazy"></figure>
+      <figure style="flex:1.333"><img src="images/movement/meadow-05.jpg" alt="Two people looking out over a mountain lake" width="1280" height="960" loading="lazy"></figure>
+    </div>
+    <div class="photos-key"><i style="background:#4f8a2c"></i><i style="background:#8fb34a"></i><i style="background:#5b86c2"></i><span>Meadow green &amp; clear sky</span></div>
+
 
     <table class="table">
       <thead><tr><th>Phase</th><th>Rough window</th><th>Priority</th><th>I move on when&hellip;</th></tr></thead>
@@ -382,6 +431,13 @@
     <h1 class="page-title">Phase 1 &mdash; <em>Stabilise &amp; Groove</em></h1>
     <p class="page-subtitle">Roughly weeks 1&ndash;8. I&rsquo;m not chasing gains yet. I&rsquo;m building the daily rhythm and re-grooving basic patterns so my system learns that movement is safe and predictable.</p>
     <hr class="section-divider">
+    <div class="photos" style="--r:2.400">
+      <figure style="flex:0.800"><img src="images/movement/yellow-01.jpg" alt="Daisies in a meadow, softly blurred" width="1280" height="1600" loading="lazy"></figure>
+      <figure style="flex:0.800"><img src="images/movement/yellow-02.jpg" alt="Hands holding a daisy against a yellow quilted jacket" width="1280" height="1600" loading="lazy"></figure>
+      <figure style="flex:0.800"><img src="images/movement/yellow-03.jpg" alt="Out-of-focus daisy in front of a mountain" width="1280" height="1600" loading="lazy"></figure>
+    </div>
+    <div class="photos-key"><i style="background:#f0e27a"></i><i style="background:#f2b632"></i><i style="background:#6d9a3a"></i><span>Wildflower yellow</span></div>
+
 
     <div class="section-head">Focus</div>
     <div class="pills">
@@ -431,6 +487,14 @@
     <h1 class="page-title">Phase 2 &mdash; <em>Build Capacity</em></h1>
     <p class="page-subtitle">Roughly months 2&ndash;6. The foundation holds, so now I apply progressive overload in earnest &mdash; more load, more volume, and formal balance work.</p>
     <hr class="section-divider">
+    <div class="photos" style="--r:3.200">
+      <figure style="flex:0.800"><img src="images/movement/orange-01.jpg" alt="Hiker with an orange pack cover and trekking poles" width="1280" height="1600" loading="lazy"></figure>
+      <figure style="flex:0.800"><img src="images/movement/orange-02.jpg" alt="Hooded black jacket seen from behind with an orange cord" width="1280" height="1600" loading="lazy"></figure>
+      <figure style="flex:0.800"><img src="images/movement/orange-03.jpg" alt="Back of a hooded shell crossed by orange and lilac cords" width="1280" height="1600" loading="lazy"></figure>
+      <figure style="flex:0.800"><img src="images/movement/orange-04.jpg" alt="Legs and poles of two hikers in motion" width="1280" height="1600" loading="lazy"></figure>
+    </div>
+    <div class="photos-key"><i style="background:#23232b"></i><i style="background:#f26a1b"></i><i style="background:#8a8f98"></i><span>Black with an orange accent</span></div>
+
 
     <div class="section-head">What changes from Phase 1</div>
     <div class="cards-grid">
@@ -466,6 +530,14 @@
     <h1 class="page-title">Phase 3 &mdash; <em>Integrate &amp; Perform</em></h1>
     <p class="page-subtitle">Roughly months 6&ndash;12. A strong, durable base now carries the sharper qualities &mdash; power, skill, and composure under load &mdash; and they start working together.</p>
     <hr class="section-divider">
+    <div class="photos" style="--r:3.101">
+      <figure style="flex:0.750"><img src="images/movement/dusk-02.jpg" alt="Hooded runner moving through flowers at dusk" width="1280" height="1706" loading="lazy"></figure>
+      <figure style="flex:0.750"><img src="images/movement/dusk-03.jpg" alt="Hooded walker in a meadow at nightfall" width="1280" height="1706" loading="lazy"></figure>
+      <figure style="flex:0.800"><img src="images/movement/dusk-04.jpg" alt="Dark meadow grass in low light" width="1280" height="1600" loading="lazy"></figure>
+      <figure style="flex:0.800"><img src="images/movement/dusk-05.jpg" alt="White umbel flowers at dusk" width="1280" height="1600" loading="lazy"></figure>
+    </div>
+    <div class="photos-key"><i style="background:#1f2a44"></i><i style="background:#4a5a78"></i><i style="background:#c9cdd6"></i><span>Dusk blue</span></div>
+
 
     <div class="section-head">The three additions</div>
     <div class="cards-3">
@@ -507,6 +579,13 @@
     <h1 class="page-title">Phase 4 &mdash; <em>Sustain for Life</em></h1>
     <p class="page-subtitle">Year one onward. The build is done; now I maintain and refine indefinitely. This phase never ends &mdash; it only changes emphasis as I age.</p>
     <hr class="section-divider">
+    <div class="photos" style="--r:3.378">
+      <figure style="flex:1.778"><img src="images/movement/meadow-06.jpg" alt="Two walkers among spruce trees with a snowy massif behind" width="1280" height="720" loading="lazy"></figure>
+      <figure style="flex:0.800"><img src="images/movement/meadow-07.jpg" alt="Hiker in a bucket hat standing in tall grass above a mountain lake" width="1280" height="1600" loading="lazy"></figure>
+      <figure style="flex:0.800"><img src="images/movement/meadow-08.jpg" alt="Two people standing in a flowering meadow" width="1280" height="1600" loading="lazy"></figure>
+    </div>
+    <div class="photos-key"><i style="background:#4f8a2c"></i><i style="background:#8fb34a"></i><i style="background:#5b86c2"></i><span>Meadow green &amp; clear sky</span></div>
+
 
     <div class="section-head">What maintenance actually looks like</div>
     <p class="lead">Maintaining a quality takes far less than building it. A steady week &mdash; the <a class="inline" href="#" onclick="goDeep('weekly');return false;">weekly template</a> held consistently &mdash; keeps everything I&rsquo;ve built. I keep progressing where I can and simply hold where I can&rsquo;t. The practice becomes less a project and more just how I live.</p>
@@ -536,6 +615,13 @@
     <h1 class="page-title">Daily Regimen</h1>
     <p class="page-subtitle">A default weekday, mapped onto the day I already keep. The movement is woven in, not bolted on &mdash; most of it lives in time I&rsquo;m already using.</p>
     <hr class="section-divider">
+    <div class="photos" style="--r:2.400">
+      <figure style="flex:0.800"><img src="images/movement/yellow-04.jpg" alt="Stream running through a flowering meadow" width="1280" height="1600" loading="lazy"></figure>
+      <figure style="flex:0.800"><img src="images/movement/yellow-05.jpg" alt="Person crouching on a rock in a yellow jacket and cap" width="1280" height="1600" loading="lazy"></figure>
+      <figure style="flex:0.800"><img src="images/movement/yellow-06.jpg" alt="Hand holding a small green case beside olive shorts" width="1280" height="1600" loading="lazy"></figure>
+    </div>
+    <div class="photos-key"><i style="background:#f0e27a"></i><i style="background:#f2b632"></i><i style="background:#6d9a3a"></i><span>Wildflower yellow</span></div>
+
 
     <div class="rows">
       <div class="row"><div class="row-time">5:00 AM</div><div class="row-body">
@@ -590,6 +676,13 @@
     <h1 class="page-title">Weekly Template</h1>
     <p class="page-subtitle">How the eight qualities distribute across a week, laid over my existing rhythm of project days and rest-and-play days. Hard and easy days alternate so recovery is built in.</p>
     <hr class="section-divider">
+    <div class="photos" style="--r:2.400">
+      <figure style="flex:0.800"><img src="images/movement/mint-01.jpg" alt="Two hikers with poles, an orange pack cover and pale lime sleeves" width="1280" height="1600" loading="lazy"></figure>
+      <figure style="flex:0.800"><img src="images/movement/mint-02.jpg" alt="Runner mid-stride in a pale lime top against a blue sky" width="1280" height="1600" loading="lazy"></figure>
+      <figure style="flex:0.800"><img src="images/movement/mint-03.jpg" alt="Person resting in clover wearing a running vest" width="1280" height="1600" loading="lazy"></figure>
+    </div>
+    <div class="photos-key"><i style="background:#8fe3b8"></i><i style="background:#e3efc0"></i><i style="background:#2b2d3a"></i><span>Mint &amp; pale lime</span></div>
+
 
     <table class="table">
       <thead><tr><th>Day</th><th>Main morning block</th><th>Qualities</th><th>Load</th></tr></thead>
@@ -619,6 +712,14 @@
     <h1 class="page-title">Equipment &amp; No-Cost Core</h1>
     <p class="page-subtitle">What a full home practice actually requires. The honest answer: almost nothing. The core costs nothing and depends on no product, brand, or subscription.</p>
     <hr class="section-divider">
+    <div class="photos" style="--r:3.634">
+      <figure style="flex:0.800"><img src="images/movement/orange-05.jpg" alt="Carabiner and phone clipped at the hip, grass blurred behind" width="1280" height="1600" loading="lazy"></figure>
+      <figure style="flex:0.750"><img src="images/movement/orange-06.jpg" alt="Green cord, carabiner and charms on a dark sling bag" width="1280" height="1706" loading="lazy"></figure>
+      <figure style="flex:1.333"><img src="images/movement/orange-07.jpg" alt="Orange glasses and a steel ring clipped to a belt" width="1280" height="960" loading="lazy"></figure>
+      <figure style="flex:0.750"><img src="images/movement/orange-08.jpg" alt="Green bottle clipped at the waist beside a mint cuff" width="1280" height="1706" loading="lazy"></figure>
+    </div>
+    <div class="photos-key"><i style="background:#23232b"></i><i style="background:#f26a1b"></i><i style="background:#8a8f98"></i><span>Black with an orange accent</span></div>
+
 
     <div class="section-head">Tier 0 &mdash; The free core (this is enough forever)</div>
     <div class="cards-grid">
@@ -673,6 +774,14 @@
     <h1 class="page-title">Fuelling the Work</h1>
     <p class="page-subtitle">How the training fits my strict-keto kitchen. My existing menu already does most of this well; here is how to use it in service of movement.</p>
     <hr class="section-divider">
+    <div class="photos" style="--r:3.150">
+      <figure style="flex:0.800"><img src="images/movement/mint-04.jpg" alt="Black water bottle carried by a carabiner" width="1280" height="1600" loading="lazy"></figure>
+      <figure style="flex:0.800"><img src="images/movement/mint-05.jpg" alt="Mint quilted pouch worn across the body over black shorts" width="1280" height="1600" loading="lazy"></figure>
+      <figure style="flex:0.750"><img src="images/movement/mint-06.jpg" alt="Mint cuff at the hip with a mountain behind" width="1280" height="1706" loading="lazy"></figure>
+      <figure style="flex:0.800"><img src="images/movement/mint-07.jpg" alt="Hooded walker carrying a bottle, mint cuffs at the wrist" width="1280" height="1600" loading="lazy"></figure>
+    </div>
+    <div class="photos-key"><i style="background:#8fe3b8"></i><i style="background:#e3efc0"></i><i style="background:#2b2d3a"></i><span>Mint &amp; pale lime</span></div>
+
 
     <div class="section-head">What already works in my favour</div>
     <div class="cards-grid">
@@ -714,6 +823,13 @@
     <h1 class="page-title">Unwell &amp; Low-Capacity Days</h1>
     <p class="page-subtitle">How I keep the habit alive without sacrificing recovery. On a hard day I don&rsquo;t choose between &ldquo;full session&rdquo; and &ldquo;nothing&rdquo; &mdash; I step down one rung. The thread stays unbroken; the recovery stays protected.</p>
     <hr class="section-divider">
+    <div class="photos" style="--r:2.400">
+      <figure style="flex:0.800"><img src="images/movement/dusk-06.jpg" alt="Figure wearing a headlamp and quilted jacket under a grey evening sky" width="1280" height="1600" loading="lazy"></figure>
+      <figure style="flex:0.800"><img src="images/movement/dusk-07.jpg" alt="Person in a white long sleeve with headlamp glare at dusk" width="1280" height="1600" loading="lazy"></figure>
+      <figure style="flex:0.800"><img src="images/movement/dusk-08.jpg" alt="Two figures in dark jackets at night" width="1280" height="1600" loading="lazy"></figure>
+    </div>
+    <div class="photos-key"><i style="background:#1f2a44"></i><i style="background:#4a5a78"></i><i style="background:#c9cdd6"></i><span>Dusk blue</span></div>
+
 
     <div class="section-head">The three-rung ladder</div>
     <div class="ladder">
@@ -751,6 +867,13 @@
     <h1 class="page-title">Across the Decades</h1>
     <p class="page-subtitle">The same practice, re-weighted as I age. The through-line: as the years pass, strength and balance shift from things I build toward things that protect my independence &mdash; and resistance training remains the primary lever at every age.</p>
     <hr class="section-divider">
+    <div class="photos" style="--r:2.400">
+      <figure style="flex:0.800"><img src="images/movement/meadow-09.jpg" alt="Walker passing a large boulder on a green hillside" width="1280" height="1600" loading="lazy"></figure>
+      <figure style="flex:0.800"><img src="images/movement/meadow-10.jpg" alt="Runner blurred across a wildflower meadow below peaks" width="1280" height="1600" loading="lazy"></figure>
+      <figure style="flex:0.800"><img src="images/movement/meadow-11.jpg" alt="Person standing in wildflowers in a black shell with a mint pouch" width="1280" height="1600" loading="lazy"></figure>
+    </div>
+    <div class="photos-key"><i style="background:#4f8a2c"></i><i style="background:#8fb34a"></i><i style="background:#5b86c2"></i><span>Meadow green &amp; clear sky</span></div>
+
 
     <div class="callout">
       <div class="callout-head">The trajectory I&rsquo;m training against</div>
@@ -794,6 +917,13 @@
     <h1 class="page-title">Where This Leads</h1>
     <p class="page-subtitle">The pursuits this foundation opens onto &mdash; on water, rock, and trail. Not scattered hobbies but one coherent life, pointed at service. Each is filed here with its phase timing and the single caveat that matters most, so it stays a horizon rather than a distraction from the work in front of me.</p>
     <hr class="section-divider">
+    <div class="photos" style="--r:2.401">
+      <figure style="flex:0.801"><img src="images/movement/orange-09.jpg" alt="Red rope threaded through a steel ring on rock" width="1280" height="1599" loading="lazy"></figure>
+      <figure style="flex:0.800"><img src="images/movement/orange-10.jpg" alt="Carabiners and coloured cords linking hikers at the waist" width="1280" height="1600" loading="lazy"></figure>
+      <figure style="flex:0.800"><img src="images/movement/orange-11.jpg" alt="Trail shoe and orange sock lifted against the sky" width="1280" height="1600" loading="lazy"></figure>
+    </div>
+    <div class="photos-key"><i style="background:#23232b"></i><i style="background:#f26a1b"></i><i style="background:#8a8f98"></i><span>Black with an orange accent</span></div>
+
 
     <div class="callout">
       <div class="callout-head">The throughline</div>
@@ -871,6 +1001,12 @@
     <h1 class="page-title">Advisory Council</h1>
     <p class="page-subtitle">People &mdash; real and fictional &mdash; who have done a version of this work in their own context. I keep them as a council: voices to consult when the path is hard, each offering the wisdom, strength, or insight their life is known for.</p>
     <hr class="section-divider">
+    <div class="photos" style="--r:2.000">
+      <figure style="flex:0.800"><img src="images/movement/meadow-12.jpg" alt="Two hands pressed palm to palm in front of mountains" width="1280" height="1600" loading="lazy"></figure>
+      <figure style="flex:0.800"><img src="images/movement/meadow-13.jpg" alt="Raised hand wearing a mirrored sphere ring against a deep blue sky" width="1280" height="1600" loading="lazy"></figure>
+    </div>
+    <div class="photos-key"><i style="background:#4f8a2c"></i><i style="background:#8fb34a"></i><i style="background:#5b86c2"></i><span>Meadow green &amp; clear sky</span></div>
+
 
     <div class="council-intro-card">
       <div class="callout-head">How to read this page</div>
@@ -1035,6 +1171,14 @@
     <h1 class="page-title">Tracking &amp; Self-Check</h1>
     <p class="page-subtitle">Enough measurement to steer by, and no more. Low-friction, no gadgets required, and honest &mdash; the numbers serve the practice, not the other way around.</p>
     <hr class="section-divider">
+    <div class="photos" style="--r:4.128">
+      <figure style="flex:0.800"><img src="images/movement/cream-05.jpg" alt="Profile of a person in a white puffer hood and sunglasses" width="1280" height="1600" loading="lazy"></figure>
+      <figure style="flex:0.750"><img src="images/movement/cream-06.jpg" alt="Walker in a white puffer carrying orange rope, blurred by motion" width="1280" height="1706" loading="lazy"></figure>
+      <figure style="flex:1.778"><img src="images/movement/cream-07.jpg" alt="Person in a cream jacket holding orange rope, peaks behind" width="1280" height="720" loading="lazy"></figure>
+      <figure style="flex:0.800"><img src="images/movement/cream-08.jpg" alt="Person jumping with an arm raised in tall grass" width="1280" height="1600" loading="lazy"></figure>
+    </div>
+    <div class="photos-key"><i style="background:#f1eee6"></i><i style="background:#d9d5c8"></i><i style="background:#6f8fc0"></i><span>Cream &amp; white</span></div>
+
 
     <div class="section-head">Weekly &mdash; a 30-second check</div>
     <div class="cards-3">
@@ -1076,6 +1220,12 @@
     <h1 class="page-title">Evidence &amp; Sources</h1>
     <p class="page-subtitle">Every evidence marker in this document points here. These are named, primary or authoritative sources I can verify independently &mdash; not summaries, and nothing invented.</p>
     <hr class="section-divider">
+    <div class="photos" style="--r:2.000">
+      <figure style="flex:0.800"><img src="images/movement/yellow-07.jpg" alt="Person in a yellow jacket moving between rock faces" width="1280" height="1600" loading="lazy"></figure>
+      <figure style="flex:0.800"><img src="images/movement/yellow-08.jpg" alt="Back of a yellow quilted hood crossed with red rope" width="1280" height="1600" loading="lazy"></figure>
+    </div>
+    <div class="photos-key"><i style="background:#f0e27a"></i><i style="background:#f2b632"></i><i style="background:#6d9a3a"></i><span>Wildflower yellow</span></div>
+
 
     <div class="callout">
       <div class="callout-head">The standard I held</div>
@@ -1184,6 +1334,19 @@ function openPlaybook(){
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
   else build();
+})();
+</script>
+
+<div class="lightbox" id="lightbox" aria-hidden="true"><img alt=""></div>
+<script>
+(function(){
+  var lb=document.getElementById('lightbox'), big=lb.querySelector('img');
+  document.querySelectorAll('.photos img').forEach(function(im){
+    im.addEventListener('click',function(){ big.src=im.src; big.alt=im.alt; lb.classList.add('open'); });
+  });
+  function close(){ lb.classList.remove('open'); }
+  lb.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
 })();
 </script>
 </body>
